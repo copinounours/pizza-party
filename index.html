@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizz'Game Kizi Style</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="game-outer-wrapper">
+        <div class="game-container">
+
+            <header class="kitchen-header">
+                <button id="music-btn" class="music-btn">🔇</button>
+
+                <audio id="bg-music" loop>
+                    <source src="italian-442088.mp3" type="audio/mpeg">
+                </audio>
+                
+                <div class="hanging-rope left"></div>
+                <div class="hanging-rope right"></div>
+
+                <div class="auth-panel">
+                    <div class="mode-switch">
+                        <button id="btn-mode-login" class="mode-btn active">🔑 Connexion</button>
+                        <button id="btn-mode-register" class="mode-btn">📝 Inscription</button>
+                    </div>
+
+                    <div class="ticket-info">
+                        <h2 id="form-title">Au fourneau, Chef !</h2>
+                        <input type="text" id="chef-name" placeholder="Votre Nom de Chef..." autocomplete="off">
+                    </div>
+                </div>
+
+                <button id="cook-btn" class="cook-btn pulse-animation">🔥 ENVOYER !</button>
+            </header>
+
+            <main class="workstation">
+
+                <div class="sauce-station">
+                    <div class="sauce-pot red-sauce" title="Sauce Tomate">
+                        <div class="ladle" draggable="true" data-type="sauce" data-flavor="tomate">🥣</div>
+                        <span class="label-tag">Tomate</span>
+                    </div>
+                    <div class="sauce-pot white-sauce" title="Crème Fraîche">
+                        <div class="ladle" draggable="true" data-type="sauce" data-flavor="creme">🥣</div>
+                        <span class="label-tag">Crème</span>
+                    </div>
+                </div>
+
+                <div class="pizza-board">
+                    <div class="pizza-mat"></div>
+                    <div id="pizza-target" class="pizza-dough">
+                        <div id="sauce-layer" class="layer sauce-hidden"></div>
+                        <div id="toppings-layer" class="layer"></div>
+                    </div>
+                </div>
+
+                <div class="ingredients-station">
+                    <div class="bin red-bin" title="Pepperoni">
+                        <div class="ingredient-source real-pepperoni-source" draggable="true" data-type="topping"
+                            data-item="pepperoni"></div>
+                        <span class="label-tag">Pepp.</span>
+                    </div>
+                    <div class="bin brown-bin" title="Champignon">
+                        <div class="ingredient-source" draggable="true" data-type="topping" data-item="mushroom">🍄
+                        </div>
+                        <span class="label-tag">Champ.</span>
+                    </div>
+                    <div class="bin black-bin" title="Olive">
+                        <div class="ingredient-source" draggable="true" data-type="topping" data-item="olive">⚫</div>
+                        <span class="label-tag">Olive</span>
+                    </div>
+                    <div class="bin yellow-bin" title="Fromage">
+                        <div class="ingredient-source" draggable="true" data-type="topping" data-item="cheese">🧀</div>
+                        <span class="label-tag">Mozza</span>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="game-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <img id="modal-img" src="" alt="Chef Emotion" class="modal-image">
+            <h2 id="modal-title">Titre</h2>
+            <p id="modal-message">Message</p>
+            <button id="modal-btn">RÉESSAYER</button>
+        </div>
+    </div>
+
+    <div id="intro-modal" class="modal-overlay">
+        <div class="modal-box">
+            <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Pizza Tutorial" class="modal-image" style="width: 100px; height: 100px;">
+            
+            <h2 style="color: #E65100;">🍕 Bienvenue Chef !</h2>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 5px;">Ici, pas de mot de passe à taper...</p>
+            <p style="font-weight: bold; color: #d32f2f; font-size: 1.2rem;">VOTRE MOT DE PASSE, C'EST VOTRE PIZZA !</p>
+    
+            <div style="text-align: left; background: #FFF9C4; padding: 15px; border-radius: 10px; margin: 15px 0; border: 2px dashed #FBC02D; font-size: 0.95rem;">
+                <p><strong>1. Inscription :</strong> Choisissez un nom, créez une recette unique et cliquez sur "Créer".</p>
+                <p><strong>2. Connexion :</strong> Remettez votre nom et <u>refaites exactement la même pizza</u> pour entrer !</p>
+            </div>
+    
+            <button id="start-game-btn" style="background: #4CAF50; color: white; border: none; padding: 15px 30px; font-size: 1.3rem; border-radius: 50px; cursor: pointer; font-family: 'Fredoka One'; box-shadow: 0 5px 0 #2E7D32;">
+                👨‍🍳 J'ai compris, aux fourneaux !
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
